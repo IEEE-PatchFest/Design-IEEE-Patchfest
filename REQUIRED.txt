@@ -1,0 +1,9 @@
+Design a smartwatch interface that feels natural, intuitive, and glanceable on a wrist-worn device.
+Because smartwatches have extremely limited screen space, the challenge is to create a clean, minimalist, and highly functional UI that supports quick interactions.
+
+link - https://www.figma.com/make/9edsmGRIP0JX5PZi2RAcBJ/Smartwatch-UI-Design?node-id=0-4&t=OavM7qFkUdapwYIq-1
+screenshots-
+/Users/khusi/Desktop/Screenshots/Screenshot 2025-12-16 at 3.52.37 AM.png
+/Users/khusi/Desktop/Screenshots/Screenshot 2025-12-16 at 3.52.37 AM.png
+/Users/khusi/Desktop/Screenshots/Screenshot 2025-12-16 at 3.52.37 AM.png
+/Users/khusi/Desktop/Screenshots/Screenshot 2025-12-16 at 3.52.37 AM.png
