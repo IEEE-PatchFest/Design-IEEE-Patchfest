@@ -1,143 +1,218 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>4-Step Form Wizard — Checkout</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="wizard" id="wizard" aria-labelledby="wizard-title">
-      <aside class="wizard__sidebar" aria-hidden="false">
-        <h2 id="wizard-title" class="visually-hidden">Checkout steps</h2>
-        <ol class="stepper" role="list">
-          <li class="stepper__item active" data-step="0" tabindex="0" aria-current="step">
-            <div class="stepper__index">1</div>
-            <div class="stepper__meta">
-              <div class="stepper__title">Personal Details</div>
-              <div class="stepper__desc">Name, email, phone</div>
-            </div>
-          </li>
-          <li class="stepper__item" data-step="1" tabindex="-1">
-            <div class="stepper__index">2</div>
-            <div class="stepper__meta">
-              <div class="stepper__title">Address / Contact</div>
-              <div class="stepper__desc">Shipping address</div>
-            </div>
-          </li>
-          <li class="stepper__item" data-step="2" tabindex="-1">
-            <div class="stepper__index">3</div>
-            <div class="stepper__meta">
-              <div class="stepper__title">Preferences</div>
-              <div class="stepper__desc">Options & notifications</div>
-            </div>
-          </li>
-          <li class="stepper__item" data-step="3" tabindex="-1">
-            <div class="stepper__index">4</div>
-            <div class="stepper__meta">
-              <div class="stepper__title">Review & Confirm</div>
-              <div class="stepper__desc">Check & submit</div>
-            </div>
-          </li>
-        </ol>
-      </aside>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout Demo — 4 Step Flow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container" id="app">
+    <header class="page-header">
+      <h1>Checkout</h1>
+    </header>
 
-      <section class="wizard__panel" aria-live="polite">
-        <form id="wizardForm" novalidate>
-          <!-- Step 1: Personal Details -->
-          <fieldset class="step" data-step="0">
-            <legend class="step__heading">Personal info</legend>
-            <p class="muted">Please provide your name, email address, and phone number.</p>
+    <nav aria-label="Checkout progress" class="progress">
+      <ol id="progressList">
+        <li class="step active" data-step="1" aria-current="step"><span class="num">1</span><span class="label">Review Cart</span></li>
+        <li class="step" data-step="2"><span class="num">2</span><span class="label">Shipping Details</span></li>
+        <li class="step" data-step="3"><span class="num">3</span><span class="label">Payment</span></li>
+        <li class="step" data-step="4"><span class="num">4</span><span class="label">Review &amp; Confirm</span></li>
+      </ol>
+    </nav>
 
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" placeholder="e.g. Stephen King" required />
-            <div class="error" id="err-name" aria-live="assertive"></div>
+    <section class="content">
+      <section class="checkout" id="checkout">
+        <!-- Step 1: Cart Review -->
+        <form class="card step-panel" id="step-1" data-step="1" novalidate>
+          <h2 class="panel-title">Shopping Cart <span class="muted">(3 items)</span></h2>
+          <ul class="cart-list" id="cartList">
+            <!-- Item template inserted by JS -->
+          </ul>
 
-            <label for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="e.g. stephenking@lorem.com" required />
-            <div class="error" id="err-email" aria-live="assertive"></div>
-
-            <label for="phone">Phone number</label>
-            <input id="phone" name="phone" type="tel" placeholder="e.g. +1 234 567 890" inputmode="tel" required />
-            <div class="error" id="err-phone" aria-live="assertive"></div>
-
-            <div class="actions">
-              <button type="button" class="btn btn--secondary" data-action="back" disabled>Back</button>
-              <button type="button" class="btn btn--primary" data-action="next">Next</button>
-            </div>
-          </fieldset>
-
-          <!-- Step 2: Address -->
-          <fieldset class="step" data-step="1" hidden>
-            <legend class="step__heading">Address & Contact</legend>
-            <p class="muted">Provide a shipping address we can use for delivery.</p>
-
-            <label for="address1">Address line 1</label>
-            <input id="address1" name="address1" type="text" placeholder="Street address" required />
-            <div class="error" id="err-address1" aria-live="assertive"></div>
-
-            <label for="address2">Address line 2 <span class="muted">(optional)</span></label>
-            <input id="address2" name="address2" type="text" placeholder="Apartment, suite, etc." />
-
-            <div class="row">
-              <div>
-                <label for="city">City</label>
-                <input id="city" name="city" type="text" required />
-                <div class="error" id="err-city" aria-live="assertive"></div>
-              </div>
-              <div>
-                <label for="zip">Postal code</label>
-                <input id="zip" name="zip" type="text" inputmode="numeric" required />
-                <div class="error" id="err-zip" aria-live="assertive"></div>
-              </div>
-            </div>
-
-            <div class="actions">
-              <button type="button" class="btn btn--secondary" data-action="back">Back</button>
-              <button type="button" class="btn btn--primary" data-action="next">Next</button>
-            </div>
-          </fieldset>
-
-          <!-- Step 3: Preferences -->
-          <fieldset class="step" data-step="2" hidden>
-            <legend class="step__heading">Preferences</legend>
-            <p class="muted">Choose how you'd like to receive updates.</p>
-
-            <label class="checkbox"><input type="checkbox" id="news" name="news" /> Receive news & offers</label>
-            <label class="checkbox"><input type="checkbox" id="updates" name="updates" /> Product updates</label>
-
-            <label for="contactPref">Preferred contact method</label>
-            <select id="contactPref" name="contactPref" required>
-              <option value="">Choose an option</option>
-              <option value="email">Email</option>
-              <option value="phone">Phone</option>
-            </select>
-            <div class="error" id="err-contactPref" aria-live="assertive"></div>
-
-            <div class="actions">
-              <button type="button" class="btn btn--secondary" data-action="back">Back</button>
-              <button type="button" class="btn btn--primary" data-action="next">Next</button>
-            </div>
-          </fieldset>
-
-          <!-- Step 4: Review -->
-          <fieldset class="step" data-step="3" hidden>
-            <legend class="step__heading">Review & Confirm</legend>
-            <p class="muted">Confirm your details before submitting.</p>
-
-            <div id="review" class="review" aria-live="polite"></div>
-
-            <div class="actions">
-              <button type="button" class="btn btn--secondary" data-action="back">Back</button>
-              <button type="submit" class="btn btn--primary" data-action="submit">Submit</button>
-            </div>
-          </fieldset>
+          <div class="controls">
+            <button type="button" class="btn btn-primary" data-action="to-shipping">Continue to Shipping</button>
+          </div>
         </form>
 
-        <div id="message" class="message" role="status" aria-live="polite"></div>
-      </section>
-    </main>
+        <!-- Step 2: Shipping Details -->
+        <form class="card step-panel hidden" id="step-2" data-step="2" novalidate>
+          <a class="back-link" data-action="back-to-cart" href="#">‹ Back to Cart</a>
+          <h2 class="panel-title">Shipping Information</h2>
 
-    <script src="script.js" defer></script>
-  </body>
+          <fieldset>
+            <legend class="visually-hidden">Contact information</legend>
+            <div class="grid two">
+              <label class="form-field">
+                <span class="label-text">Full name <span class="required">*</span></span>
+                <input type="text" name="fullname" id="fullname" required aria-required="true" />
+                <span class="error" aria-live="polite"></span>
+              </label>
+              <label class="form-field">
+                <span class="label-text">Phone <span class="required">*</span></span>
+                <input type="tel" name="phone" id="phone" inputmode="tel" required />
+                <span class="error" aria-live="polite"></span>
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span class="label-text">Email <span class="required">*</span></span>
+              <input type="email" name="email" id="email" required />
+              <span class="error" aria-live="polite"></span>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Shipping address</legend>
+            <label class="form-field">
+              <span class="label-text">Street address <span class="required">*</span></span>
+              <input type="text" name="address" id="address" required />
+              <span class="error" aria-live="polite"></span>
+            </label>
+
+            <div class="grid three">
+              <label class="form-field">
+                <span class="label-text">City <span class="required">*</span></span>
+                <input type="text" name="city" id="city" required />
+                <span class="error" aria-live="polite"></span>
+              </label>
+              <label class="form-field">
+                <span class="label-text">State</span>
+                <input type="text" name="state" id="state" />
+              </label>
+              <label class="form-field">
+                <span class="label-text">ZIP <span class="required">*</span></span>
+                <input type="text" name="zip" id="zip" inputmode="numeric" required />
+                <span class="error" aria-live="polite"></span>
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span class="label-text">Country</span>
+              <select id="country" name="country">
+                <option>United States</option>
+                <option>India</option>
+                <option>United Kingdom</option>
+                <option>Canada</option>
+              </select>
+            </label>
+
+            <div class="delivery-options" role="radiogroup" aria-labelledby="deliveryLabel">
+              <div id="deliveryLabel" class="label-text">Delivery options</div>
+              <label class="radio-card">
+                <input type="radio" name="delivery" value="standard" checked />
+                <div class="radio-card-body"><strong>Standard Delivery</strong><div class="muted">5–7 business days · $5.99</div></div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="delivery" value="express" />
+                <div class="radio-card-body"><strong>Express Delivery</strong><div class="muted">2–3 business days · $15.99</div></div>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="controls">
+            <button type="button" class="btn btn-secondary" data-action="back-to-cart">Back to Cart</button>
+            <button type="button" class="btn btn-primary" data-action="to-payment">Continue to Payment</button>
+          </div>
+        </form>
+
+        <!-- Step 3: Payment -->
+        <form class="card step-panel hidden" id="step-3" data-step="3" novalidate>
+          <a class="back-link" data-action="back-to-shipping" href="#">‹ Back to Shipping</a>
+          <h2 class="panel-title">Payment Method</h2>
+
+          <div class="payment-methods" role="radiogroup" aria-label="Payment methods">
+            <label class="radio-card">
+              <input type="radio" name="paymethod" value="card" checked />
+              <div class="radio-card-body"><strong>Credit / Debit Card</strong><div class="muted">Visa, Mastercard, AMEX</div></div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="paymethod" value="paypal" />
+              <div class="radio-card-body"><strong>PayPal</strong><div class="muted">Redirect to PayPal</div></div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="paymethod" value="upi" />
+              <div class="radio-card-body"><strong>UPI</strong><div class="muted">Pay using your UPI app</div></div>
+            </label>
+          </div>
+
+          <div id="cardFields">
+            <label class="form-field">
+              <span class="label-text">Card number <span class="required">*</span></span>
+              <input inputmode="numeric" autocomplete="cc-number" id="cardNumber" required placeholder="1234 5678 9012 3456" />
+              <span class="error" aria-live="polite"></span>
+            </label>
+
+            <div class="grid two">
+              <label class="form-field">
+                <span class="label-text">Name on card <span class="required">*</span></span>
+                <input id="cardName" autocomplete="cc-name" required />
+                <span class="error" aria-live="polite"></span>
+              </label>
+              <div class="grid two small">
+                <label class="form-field">
+                  <span class="label-text">Expiry <span class="required">*</span></span>
+                  <input id="expiry" placeholder="MM/YY" inputmode="numeric" required />
+                  <span class="error" aria-live="polite"></span>
+                </label>
+                <label class="form-field">
+                  <span class="label-text">CVV <span class="required">*</span></span>
+                  <input id="cvv" inputmode="numeric" required maxlength="4" />
+                  <span class="error" aria-live="polite"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <label class="form-field checkbox-field">
+            <input type="checkbox" id="billingSame" checked />
+            <span>Billing address same as shipping</span>
+          </label>
+
+          <div class="security-note card muted small">
+            <strong>🔒 Your payment is secure</strong>
+            <div>We use SSL encryption to protect your payment information.</div>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="btn btn-secondary" data-action="back-to-shipping">Back to Shipping</button>
+            <button type="button" class="btn btn-primary" data-action="to-review">Continue to Review</button>
+          </div>
+        </form>
+
+        <!-- Step 4: Review & Confirm -->
+        <section class="card step-panel hidden" id="step-4" data-step="4">
+          <a class="back-link" data-action="back-to-payment" href="#">‹ Back to Payment</a>
+          <h2 class="panel-title">Review &amp; Confirm</h2>
+
+          <div class="order-preview" id="orderPreview">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="controls">
+            <button type="button" class="btn btn-secondary" data-action="back-to-payment">Back</button>
+            <button type="button" class="btn btn-primary" id="placeOrder">Place Order</button>
+          </div>
+        </section>
+
+      </section>
+
+      <aside class="summary" aria-label="Order summary">
+        <div class="card">
+          <h3>Order Summary</h3>
+          <dl class="summary-list">
+            <div class="row"><dt>Subtotal</dt><dd id="sum-sub">$749.97</dd></div>
+            <div class="row"><dt>Shipping</dt><dd id="sum-shipping">$5.99</dd></div>
+            <div class="row"><dt>Tax (8%)</dt><dd id="sum-tax">$60.00</dd></div>
+            <div class="row total"><dt>Total</dt><dd id="sum-total">$815.96</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
 </html>
