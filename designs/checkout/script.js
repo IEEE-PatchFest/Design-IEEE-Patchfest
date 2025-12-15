@@ -1,4 +1,4 @@
-// Form Wizard logic — no console output to keep console clean
+
 (function(){
   const form = document.getElementById('wizardForm');
   const steps = Array.from(form.querySelectorAll('.step'));
@@ -40,7 +40,7 @@
   }
 
   function validateStep(i){
-    // clear errors
+   
     const errors = steps[i].querySelectorAll('.error');
     errors.forEach(e=>e.textContent='');
 
@@ -55,7 +55,7 @@
           el.classList.add('invalid');
           valid = false;
         } else {
-          // additional simple formats
+         
           if(el.type === 'email'){
             if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)){
               const err = document.getElementById('err-'+el.id);
@@ -131,7 +131,7 @@
     }
   });
 
-  // Stepper click: allow moving to completed steps but not forward into incomplete ones
+  
   stepperItems.forEach((it, i)=>{
     it.addEventListener('click', ()=>{
       if(i <= current || i < getCompletedCount()+1){
@@ -150,7 +150,7 @@
   });
 
   function getCompletedCount(){
-    // simple heuristic: validate earlier steps
+   
     let count = 0;
     for(let i=0;i<steps.length;i++){
       if(i < current) count++;
@@ -158,7 +158,7 @@
     return count;
   }
 
-  // submit handler
+ 
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     if(!validateStep(current)){
@@ -166,17 +166,17 @@
       return;
     }
     buildReview();
-    // emulate success
+    
     showMessage('Thank you — your information has been submitted.', true);
-    // disable inputs to prevent more edits
+
     Array.from(form.querySelectorAll('input,select,button')).forEach(el=>el.disabled = true);
   });
 
-  // initial render
+  
   setStepAttributes();
   focusFirstField();
 
-  // small accessibility: move focus to error when user leaves invalid field
+  
   form.addEventListener('blur', function(ev){
     const el = ev.target;
     if(el && el.hasAttribute('required') && el.value.trim() === ''){
