@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      min-height: 100vh; margin: 0;
+      display: flex; justify-content: center; align-items: center;
+      background: #f4f6f8;
+    }
+    .card {
+      background: #fff; width: 100%; max-width: 420px;
+      padding: 24px; border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    h1 { text-align: center; margin-bottom: 16px; color: #333; }
+    .tabs { display: flex; margin-bottom: 20px; }
+    .tab {
+      flex: 1; padding: 10px; text-align: center; cursor: pointer;
+      border-radius: 8px; background: #e5e7eb; font-weight: 600;
+    }
+    .tab.active {
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+    }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; color: #555; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      outline: none;
+    }
+    input:focus { border-color: #4f46e5; }
+    button {
+      width: 100%; padding: 12px; margin-top: 10px;
+      border: none; border-radius: 8px;
+      background: #4f46e5; color: #fff; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #4338ca; }
+    .result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f9fafb;
+      text-align: center;
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .result.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .bmi-value { font-size: 24px; font-weight: 700; }
+    .bmi-category { margin-top: 6px; font-weight: 600; }
+    .ranges {
+      margin-top: 16px;
+      font-size: 14px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease 0.1s;
+    }
+
+    .ranges.show {
+      display: block;
+      opacity: 1;
+    }
+    .range { 
+      padding: 8px 12px; 
+      border-radius: 6px; 
+      margin-top: 8px;
+      transition: font-weight 0.3s ease;
+    }
+    .under { background: #e0e7ff; }
+    .normal { background: #dcfce7; }
+    .over { background: #fef9c3; }
+    .obese { background: #fee2e2; }
+    .range.active {
+      font-weight: 700;
+    }
+    .form { display: none; }
+    .form.active { display: block; }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px; }
+      h1 { font-size: 20px; margin-bottom: 14px; }
+      .field { margin-bottom: 14px; }
+      .tabs { margin-bottom: 18px; }
+      .range { 
+        padding: 10px 12px; 
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BMI Calculator</h1>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchForm('metric')">Standard (Metric)</div>
+      <div class="tab" onclick="switchForm('imperial')">Imperial</div>
+    </div>
+
+    <!-- Metric Form -->
+    <div class="form active" id="metricForm">
+      <div class="field">
+        <label>Height (cm)</label>
+        <input type="number" id="mHeight" placeholder="e.g. 170" />
+      </div>
+      <div class="field">
+        <label>Weight (kg)</label>
+        <input type="number" id="mWeight" placeholder="e.g. 65" />
+      </div>
+      <button onclick="calculateMetric()">Calculate BMI</button>
+    </div>
+
+    <!-- Imperial Form -->
+    <div class="form" id="imperialForm">
+      <div class="field">
+        <label>Height (ft / in)</label>
+        <input type="number" id="iFeet" placeholder="Feet" />
+        <input type="number" id="iInches" placeholder="Inches" style="margin-top:6px;" />
+      </div>
+      <div class="field">
+        <label>Weight (lb)</label>
+        <input type="number" id="iWeight" placeholder="e.g. 150" />
+      </div>
+      <button onclick="calculateImperial()">Calculate BMI</button>
+    </div>
+
+    <div class="result" id="result">
+      <div class="bmi-value" id="bmiValue">0</div>
+      <div class="bmi-category" id="bmiCategory"></div>
+    </div>
+
+    <div class="ranges" id="ranges">
+      <strong>BMI Ranges:</strong>
+      <div class="range under" id="rUnder">Underweight: &lt; 18.5</div>
+      <div class="range normal" id="rNormal">Normal: 18.5 – 24.9</div>
+      <div class="range over" id="rOver">Overweight: 25 – 29.9</div>
+      <div class="range obese" id="rObese">Obese: ≥ 30</div>
+    </div>
+  </div>
+
+  <script>
+    function switchForm(type) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form').forEach(f => f.classList.remove('active'));
+      if (type === 'metric') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('metricForm').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('imperialForm').classList.add('active');
+      }
+    }
+
+    function clearRanges() {
+      ['rUnder','rNormal','rOver','rObese'].forEach(id =>
+        document.getElementById(id).classList.remove('active'));
+    }
+
+    function showResult(bmi) {
+      const value = bmi.toFixed(1);
+      let category = '';
+      clearRanges();
+
+      if (bmi < 18.5) { 
+        category = 'Underweight'; 
+        document.getElementById('rUnder').classList.add('active'); 
+      }
+      else if (bmi < 25) { 
+        category = 'Normal'; 
+        document.getElementById('rNormal').classList.add('active'); 
+      }
+      else if (bmi < 30) { 
+        category = 'Overweight'; 
+        document.getElementById('rOver').classList.add('active'); 
+      }
+      else { 
+        category = 'Obese'; 
+        document.getElementById('rObese').classList.add('active'); 
+      }
+
+      document.getElementById('bmiValue').textContent = value;
+      document.getElementById('bmiCategory').textContent = category;
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('ranges').style.display = 'block';
+      requestAnimationFrame(() => {
+        document.getElementById('result').classList.add('show');
+        document.getElementById('ranges').classList.add('show');
+      });
+    }
+
+    function calculateMetric() {
+      const h = document.getElementById('mHeight').value;
+      const w = document.getElementById('mWeight').value;
+      if (!h || !w) { alert('Enter height and weight'); return; }
+      const bmi = w / Math.pow(h / 100, 2);
+      showResult(bmi);
+    }
+
+    function calculateImperial() {
+      const ft = document.getElementById('iFeet').value || 0;
+      const inch = document.getElementById('iInches').value || 0;
+      const w = document.getElementById('iWeight').value;
+      if ((!ft && !inch) || !w) { alert('Enter height and weight'); return; }
+      const heightMeters = ((ft * 12) + Number(inch)) * 0.0254;
+      const weightKg = w * 0.453592;
+      const bmi = weightKg / (heightMeters * heightMeters);
+      showResult(bmi);
+    }
+  </script>
+</body>
+</html>
