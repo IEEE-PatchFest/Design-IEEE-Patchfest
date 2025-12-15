@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enhanced Color Palette Card</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem;
+        }
+
+        .palette-card {
+            background: 
+                linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85)),
+                linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
+            backdrop-filter: blur(20px);
+            border: none;
+            border-radius: 24px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .palette-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 35px 70px -12px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .palette-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #374151;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: -0.025em;
+        }
+
+        .swatches-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .swatch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .swatch:hover {
+            transform: translateY(-2px);
+        }
+
+        .swatch:focus-visible {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .swatch-color {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--color);
+            box-shadow:
+                0 8px 24px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(1);
+            will-change: transform, box-shadow;
+            contain: layout style paint;
+        }
+
+        .swatch:hover .swatch-color {
+            transform: scale(1.05);
+            box-shadow:
+                0 12px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            filter: brightness(1.1) saturate(1.05);
+        }
+
+        .hex-code {
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: #6b7280;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            font-family: 'SF Mono', Menlo, Monaco, monospace;
+            user-select: none;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .hex-code.copied::after {
+            content: 'Copied!';
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            animation: toast 1.5s ease-out;
+        }
+
+        @keyframes toast {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+            20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .palette-card {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .swatches-container {
+                gap: 0.75rem;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .swatch {
+                flex-direction: row;
+                gap: 1rem;
+            }
+            
+            .swatch-color {
+                width: 48px;
+                height: 48px;
+                flex-shrink: 0;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            .hex-code { 
+                color: #111827; 
+                font-weight: 600; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="palette-card">
+        <h2 class="palette-title">Summer Palette</h2>
+        <div class="swatches-container">
+            <div class="swatch" style="--color: #FF6B6B;" tabindex="0">
+                <div class="swatch-color"></div>
+                <span class="hex-code" data-hex="#FF6B6B">#FF6B6B</span>
+            </div>
+            <div class="swatch" style="--color: #4ECDC4;" tabindex="0">
+                <div class="swatch-color"></div>
+                <span class="hex-code" data-hex="#4ECDC4">#4ECDC4</span>
+            </div>
+            <div class="swatch" style="--color: #45B7D1;" tabindex="0">
+                <div class="swatch-color"></div>
+                <span class="hex-code" data-hex="#45B7D1">#45B7D1</span>
+            </div>
+            <div class="swatch" style="--color: #96CEB4;" tabindex="0">
+                <div class="swatch-color"></div>
+                <span class="hex-code" data-hex="#96CEB4">#96CEB4</span>
+            </div>
+            <div class="swatch" style="--color: #FFEAA7;" tabindex="0">
+                <div class="swatch-color"></div>
+                <span class="hex-code" data-hex="#FFEAA7">#FFEAA7</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.hex-code').forEach(el => {
+            el.addEventListener('click', () => {
+                navigator.clipboard.writeText(el.dataset.hex).then(() => {
+                    el.classList.add('copied');
+                    setTimeout(() => el.classList.remove('copied'), 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

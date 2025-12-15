@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatchFest Business - Home</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+      line-height: 1.6; color: #333; 
+    }
+    
+    /* Navigation */
+    .nav { 
+      background: #fff; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
+      position: sticky; top: 0; z-index: 100; 
+    }
+    .nav-container { 
+      max-width: 1200px; margin: 0 auto; 
+      padding: 0 24px; display: flex; 
+      justify-content: space-between; align-items: center; 
+      height: 70px; 
+    }
+    .logo { font-size: 24px; font-weight: 700; color: #1f2937; text-decoration: none; }
+    .nav-links { display: flex; list-style: none; gap: 32px; }
+    .nav-links a { 
+      text-decoration: none; color: #374151; 
+      font-weight: 500; font-size: 16px; 
+      transition: color 0.2s ease; 
+    }
+    .nav-links a:hover, .nav-links a:focus { color: #4f46e5; outline: none; }
+    
+    /* Hero */
+    .hero { 
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); 
+      color: white; 
+      text-align: center; padding: 120px 24px 80px; 
+    }
+    .hero-container { max-width: 800px; margin: 0 auto; }
+    .hero h1 { 
+      font-size: clamp(2.5rem, 5vw, 4rem); 
+      font-weight: 700; margin-bottom: 24px; 
+    }
+    .hero p { 
+      font-size: 1.25rem; margin-bottom: 36px; 
+      opacity: 0.95; max-width: 600px; margin-left: auto; margin-right: auto; 
+    }
+    .cta-button { 
+      display: inline-block; padding: 16px 32px; 
+      background: white; color: #4f46e5; 
+      font-weight: 600; font-size: 18px; 
+      border-radius: 12px; text-decoration: none; 
+      transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); 
+    }
+    .cta-button:hover, .cta-button:focus { 
+      transform: translateY(-2px); 
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2); 
+      outline: none; 
+    }
+    
+    /* Services */
+    .services { padding: 80px 24px; background: #f8fafc; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-header { 
+      text-align: center; margin-bottom: 64px; 
+    }
+    .section-header h2 { 
+      font-size: clamp(2rem, 4vw, 2.5rem); 
+      font-weight: 700; margin-bottom: 16px; color: #1f2937; 
+    }
+    .section-header p { 
+      font-size: 1.125rem; color: #6b7280; max-width: 600px; margin: 0 auto; 
+    }
+    .services-grid { 
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 32px; 
+    }
+    .service-card { 
+      background: white; padding: 40px 32px; 
+      border-radius: 16px; text-align: center; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+      transition: all 0.2s ease; 
+    }
+    .service-card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12); 
+    }
+    .service-card h3 { 
+      font-size: 1.5rem; font-weight: 600; 
+      margin-bottom: 16px; color: #1f2937; 
+    }
+    .service-card p { color: #6b7280; }
+    
+    /* About */
+    .about { padding: 80px 24px; }
+    .about-container { 
+      max-width: 1000px; margin: 0 auto; 
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; 
+    }
+    .about-text h2 { 
+      font-size: 2.5rem; font-weight: 700; 
+      margin-bottom: 24px; color: #1f2937; 
+    }
+    .about-text p { 
+      font-size: 1.125rem; color: #6b7280; 
+      margin-bottom: 32px; line-height: 1.7; 
+    }
+    
+    /* CTA */
+    .cta-section { 
+      padding: 80px 24px; background: #1f2937; 
+      text-align: center; color: white; 
+    }
+    .cta-section h2 { 
+      font-size: 2.5rem; font-weight: 700; 
+      margin-bottom: 16px; 
+    }
+    .cta-section p { 
+      font-size: 1.25rem; margin-bottom: 36px; 
+      opacity: 0.9; 
+    }
+    
+    /* Footer */
+    .footer { 
+      background: #111827; color: white; 
+      padding: 48px 24px 24px; text-align: center; 
+    }
+    .footer-content { max-width: 800px; margin: 0 auto 32px; }
+    .footer p { color: #9ca3af; font-size: 14px; }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; 
+      }
+      .nav-container { padding: 0 20px; }
+      .hero { padding: 80px 20px 60px; }
+      .about-container { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .services { padding: 60px 20px; }
+      .about, .cta-section { padding: 60px 20px; }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="#" class="logo">PatchFest</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <h1>Build Your Business Future</h1>
+      <p>We deliver exceptional solutions that drive growth and innovation for modern businesses.</p>
+      <a href="#services" class="cta-button">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Core Services</h2>
+        <p>Comprehensive solutions tailored to accelerate your business success</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Web Development</h3>
+          <p>Modern, responsive websites built with cutting-edge technologies and best practices.</p>
+        </div>
+        <div class="service-card">
+          <h3>Digital Marketing</h3>
+          <p>Strategic campaigns that drive traffic, engagement, and measurable business growth.</p>
+        </div>
+        <div class="service-card">
+          <h3>Consulting</h3>
+          <p>Expert guidance to optimize operations and implement proven business strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-container">
+        <div class="about-text">
+          <h2>About PatchFest</h2>
+          <p>We're a team of passionate professionals dedicated to helping businesses thrive in the digital age. With years of experience across industries, we combine creativity with technical expertise to deliver results that matter.</p>
+          <p>Our mission is simple: empower your business with innovative solutions that scale.</p>
+        </div>
+        <div style="height: 300px; background: #f1f5f9; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+          <span style="color: #6b7280; font-size: 48px;">📈</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Transform Your Business?</h2>
+      <p>Let's discuss how we can help you achieve your goals.</p>
+      <a href="#contact" class="cta-button" style="background: #4f46e5; color: white;">Start Your Project</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 PatchFest Business. All rights reserved.</p>
+      <p>123 Business St, Tech City • contact@patchfest.com</p>
+    </div>
+  </footer>
+</body>
+</html>
