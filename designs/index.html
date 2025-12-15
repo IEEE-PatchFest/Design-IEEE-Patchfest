@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculator</title>
+  <title>Tip Calculator(SUS NAME BTW)</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #020617;
-      --calc-bg: #020617;
-      --btn: #1e293b;
-      --btn-hover: #334155;
-      --operator: #2563eb;
-      --operator-hover: #1d4ed8;
-      --accent: #22c55e;
-      --danger: #ef4444;
-      --text: #ffffff;
-      --radius: 14px;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
     }
 
     * {
@@ -31,212 +30,263 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #020617, #0f172a);
+      background: linear-gradient(180deg, #e0e7ff, #eef2ff);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
     }
 
-    .calculator {
+    .container {
       width: 100%;
-      max-width: 360px;
-      background: var(--calc-bg);
+      max-width: 420px;
+      background: var(--card);
       border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+      padding: 28px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
     }
 
-    .display {
-      background: #020617;
-      color: var(--text);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
-      text-align: right;
-      min-height: 80px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      font-size: 2.2rem;
-      font-weight: 700;
-      overflow-wrap: anywhere;
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .buttons {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    button {
+    .icon {
+      width: 56px;
       height: 56px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 12px;
+      font-weight: 700;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      transition: border 0.2s ease;
+    }
+
+    .input-wrapper span {
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .input-wrapper input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: var(--primary);
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .tip-btn {
+      padding: 12px;
       border-radius: var(--radius);
       border: none;
-      background: var(--btn);
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: 600;
+      background: #f3f4f6;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.1s ease;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    button:hover {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
+    .tip-btn:hover {
+      background: #e5e7eb;
     }
 
-    button:focus {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
+    .tip-btn.active {
+      background: var(--primary);
+      color: white;
     }
 
-    .operator {
-      background: var(--operator);
+    .results {
+      background: var(--primary-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 20px;
     }
 
-    .operator:hover {
-      background: var(--operator-hover);
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #c7d2fe;
+      font-size: 0.95rem;
     }
 
-    .clear {
-      background: var(--danger);
+    .result-row:last-child {
+      border-bottom: none;
     }
 
-    .zero {
-      grid-column: span 3;
+    .result-row strong {
+      color: var(--primary);
     }
 
-    .equals {
-      grid-column: span 4;
-      background: var(--accent);
-      color: #022c22;
-      font-size: 1.4rem;
-      height: 64px;
+    .reset-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: none;
+      background: #f3f4f6;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease;
     }
 
-    @media (max-width: 400px) {
-      .calculator {
-        padding: 16px;
-      }
+    .reset-btn:hover {
+      background: #e5e7eb;
+    }
 
-      button {
-        height: 52px;
+    @media (max-width: 480px) {
+      .container {
+        padding: 22px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="calculator">
-    <div class="display" id="display">0</div>
-    <div class="buttons">
-      <button class="clear" data-action="clear">AC</button>
-      <button data-action="delete">⌫</button>
-      <button class="operator" data-operator="÷">÷</button>
-      <button class="operator" data-operator="×">×</button>
-      <button data-number>7</button>
-      <button data-number>8</button>
-      <button data-number>9</button>
-      <button class="operator" data-operator="-">−</button>
-      <button data-number>4</button>
-      <button data-number>5</button>
-      <button data-number>6</button>
-      <button class="operator" data-operator="+">+</button>
-      <button data-number>1</button>
-      <button data-number>2</button>
-      <button data-number>3</button>
-      <button data-number>.</button>
-      <button class="zero" data-number>0</button>
-      <button class="equals" data-action="equals">=</button>
+  <div class="container">
+    <div class="header">
+      <div class="icon">INR</div>
+      <h1>Tip Calculator</h1>
+      <p>Calculate your tip and total bill</p>
     </div>
+
+    <div class="field">
+      <label>Bill Amount</label>
+      <div class="input-wrapper">
+        <span>INR</span>
+        <input type="number" id="bill" min="0" value="20" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Select Tip Percentage</label>
+      <div class="tips">
+        <button class="tip-btn" data-tip="5">5%</button>
+        <button class="tip-btn" data-tip="10">10%</button>
+        <button class="tip-btn" data-tip="20">20%</button>
+        <button class="tip-btn" data-tip="25">25%</button>
+        <button class="tip-btn" data-tip="50">50%</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Or enter custom percentage</label>
+      <div class="input-wrapper">
+        <span>%</span>
+        <input type="number" id="customTip" min="0" placeholder="0" />
+      </div>
+    </div>
+    <div class="results">
+      <div class="result-row">
+        <span>Tip Amount</span>
+        <strong id="tipAmount">INR 0.00</strong>
+      </div>
+      <div class="result-row">
+        <span>Total Bill</span>
+        <strong id="totalAmount">INR 0.00</strong>
+      </div>
+    </div>
+    <button class="reset-btn" id="reset">Reset</button>
   </div>
 
   <script>
-    const display = document.getElementById("display");
+    const billInput = document.getElementById("bill");
+    const customTipInput = document.getElementById("customTip");
+    const tipButtons = document.querySelectorAll(".tip-btn");
+    const tipAmountEl = document.getElementById("tipAmount");
+    const totalAmountEl = document.getElementById("totalAmount");
+    const resetBtn = document.getElementById("reset");
 
-    let current = "";
-    let operator = null;
-    let previous = "";
-
-    function updateDisplay(value) {
-      display.textContent = value || "0";
-    }
-
-    function appendNumber(num) {
-      if (num === "." && current.includes(".")) return;
-      current += num;
-      updateDisplay(current);
-    }
-
-    function chooseOperator(op) {
-      if (current === "") return;
-      if (previous !== "") calculate();
-      operator = op;
-      previous = current;
-      current = "";
-    }
+    let selectedTip = 5;
 
     function calculate() {
-      const a = parseFloat(previous);
-      const b = parseFloat(current);
-      if (isNaN(a) || isNaN(b)) return;
+      const bill = parseFloat(billInput.value);
+      const tipPercent = selectedTip;
 
-      let result;
-      switch (operator) {
-        case "+":
-          result = a + b;
-          break;
-        case "−":
-        case "-":
-          result = a - b;
-          break;
-        case "×":
-          result = a * b;
-          break;
-        case "÷":
-          if (b === 0) {
-            updateDisplay("Error");
-            reset();
-            return;
-          }
-          result = a / b;
-          break;
+      if (isNaN(bill) || bill <= 0 || tipPercent < 0) {
+        tipAmountEl.textContent = "INR 0.00";
+        totalAmountEl.textContent = "INR 0.00";
+        return;
       }
 
-      current = result.toString();
-      operator = null;
-      previous = "";
-      updateDisplay(current);
+      const tip = bill * (tipPercent / 100);
+      const total = bill + tip;
+
+      tipAmountEl.textContent = `INR ${tip.toFixed(2)}`;
+      totalAmountEl.textContent = `INR ${total.toFixed(2)}`;
     }
 
-    function reset() {
-      current = "";
-      previous = "";
-      operator = null;
-    }
-
-    function clearAll() {
-      reset();
-      updateDisplay("0");
-    }
-
-    function deleteLast() {
-      current = current.slice(0, -1);
-      updateDisplay(current);
-    }
-
-    document.querySelectorAll("[data-number]").forEach(btn => {
-      btn.addEventListener("click", () => appendNumber(btn.textContent));
+    tipButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tipButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTip = parseFloat(btn.dataset.tip);
+        customTipInput.value = "";
+        calculate();
+      });
     });
 
-    document.querySelectorAll("[data-operator]").forEach(btn => {
-      btn.addEventListener("click", () => chooseOperator(btn.dataset.operator));
+    customTipInput.addEventListener("input", () => {
+      tipButtons.forEach(b => b.classList.remove("active"));
+      selectedTip = Math.max(0, parseFloat(customTipInput.value) || 0);
+      calculate();
     });
 
-    document.querySelector("[data-action='equals']").addEventListener("click", calculate);
-    document.querySelector("[data-action='clear']").addEventListener("click", clearAll);
-    document.querySelector("[data-action='delete']").addEventListener("click", deleteLast);
+    billInput.addEventListener("input", calculate);
+
+    resetBtn.addEventListener("click", () => {
+      billInput.value = "";
+      customTipInput.value = "";
+      selectedTip = 0;
+      tipButtons.forEach(b => b.classList.remove("active"));
+      tipAmountEl.textContent = "INR 0.00";
+      totalAmountEl.textContent = "INR 0.00";
+    });
+
+    document.querySelector("[data-tip='5']").classList.add("active");
+    calculate();
   </script>
 
 </body>
