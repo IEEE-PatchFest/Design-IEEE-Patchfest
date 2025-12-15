@@ -1,0 +1,7 @@
+required-Create an interactive Launch Countdown Timer where the user can 
+nput a custom maximum time (in seconds/minutes/hours) and start a countdown. 
+The timer should display the remaining time dynamically, update every second, handle edge cases (invalid input, stopping at zero), and adapt to different screen sizes. 
+Smooth animations and proper accessibility are expected for a hard-level task.
+link - https://www.figma.com/make/S8oABqXSLq4wx1f8zY6i8b/Interactive-Countdown-Timer?node-id=0-4&t=uALhR9NyViGaDGPN-1
+screenshots - https://www.figma.com/make/S8oABqXSLq4wx1f8zY6i8b/Interactive-Countdown-Timer?node-id=0-4&t=uALhR9NyViGaDGPN-1
+https://www.figma.com/make/S8oABqXSLq4wx1f8zY6i8b/Interactive-Countdown-Timer?node-id=0-4&t=uALhR9NyViGaDGPN-1
