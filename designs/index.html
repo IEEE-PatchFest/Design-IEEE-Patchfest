@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Links Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #8bc34a;
+      --hover: #2a2a2a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0f0f0f, #151515);
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .profile-container {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .profile-image {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+
+    .name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .location {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-button {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .link-button:hover {
+      background: var(--hover);
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .link-button:focus {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .profile-container {
+        padding: 40px 32px;
+      }
+
+      .name {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="profile-container">
+
+    <img
+      src="bheem.jpg"
+      alt="Profile picture of the user"
+      class="profile-image"
+    />
+
+    <h1 class="name">Chhota bheem </h1>
+    <p class="location">Kirmada Palace, Dholakpur</p>
+
+    <p class="bio">
+      “iss gareeb ko naukri dedo”
+    </p>
+
+    <nav class="links" aria-label="Social links">
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-button">
+        GitHub
+      </a>
+      <a href="https://reddit.com" target="_blank" rel="noopener noreferrer" class="link-button">
+        Reddit
+      </a>
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="link-button">
+        Facebook
+      </a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="link-button">
+        LinkedIn
+      </a>
+      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="link-button">
+        Twitter
+      </a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="link-button">
+        Instagram
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+</html>
